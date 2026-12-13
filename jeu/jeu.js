@@ -140,12 +140,15 @@
     if (!calme) {
       const v = el('video');
       v.muted = true; v.loop = true; v.playsInline = true;
-      ['muted', 'playsinline', 'loop'].forEach(a => v.setAttribute(a, ''));
+      ['muted', 'playsinline', 'loop', 'autoplay'].forEach(a => v.setAttribute(a, ''));
       v.setAttribute('aria-hidden', 'true');
       v.preload = 'auto';
       v.src = `medias/boucles/${nom}-boucle.mp4`;
-      v.addEventListener('canplay', () => { v.play().then(() => v.classList.add('visible')).catch(() => {}); }, { once: true });
+      /* Safari sur iPhone ne charge rien tant qu'on n'a pas demandé la lecture : on la demande tout de suite. */
+      v.addEventListener('playing', () => v.classList.add('visible'), { once: true });
       d.appendChild(v);
+      const lancer = v.play();
+      if (lancer) lancer.catch(() => {});
     }
     return d;
   }

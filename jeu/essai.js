@@ -77,7 +77,10 @@
     if (calme) return;
     v.classList.remove('visible');
     v.src = `medias/boucles/${nom}-boucle.mp4`;
-    v.addEventListener('canplay', () => { v.play().then(() => v.classList.add('visible')).catch(() => {}); }, { once: true });
+    /* Safari sur iPhone ne charge rien tant qu'on n'a pas demandé la lecture : on la demande tout de suite. */
+    v.addEventListener('playing', () => v.classList.add('visible'), { once: true });
+    const lancer = v.play();
+    if (lancer) lancer.catch(() => {});
   }
 
   /* ================= Les missions : contenu tiré de pieces.js ================= */
