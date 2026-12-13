@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'">
+<title>La boîte à IA : le jeu pour prendre les bons réflexes</title>
+<meta name="description" content="Visitez une entreprise qui a fait entrer l'IA dans chaque service. Jeu gratuit, sans inscription, avec un carnet de prompts prêts à l'emploi.">
+<!-- EN CONSTRUCTION : retirer la ligne "robots" ci-dessous le jour de la mise en ligne (accord d'AC) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kleia-solutions.fr/jeu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La boîte à IA : le jeu pour prendre les bons réflexes">
+<meta property="og:description" content="Visitez une entreprise où l'IA aide déjà chaque service. Jeu gratuit, sans inscription, avec un carnet de prompts prêts à l'emploi.">
+<meta property="og:image" content="https://kleia-solutions.fr/jeu/medias/images/partage-boite-a-ia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La boîte à IA : une entreprise vue en coupe, chaque pièce est un service.">
+<meta property="og:url" content="https://kleia-solutions.fr/jeu/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jeu.css?v=14">
+<script defer src="donnees/profils.js?v=14"></script>
+<script defer src="donnees/pieces.js?v=14"></script>
+<script defer src="donnees/missions.js?v=15"></script>
+<script defer src="son.js?v=14"></script>
+<script defer src="jeu.js?v=17"></script>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="marque" href="#">La boîte <span>à IA</span></a>
+    <span class="badge-formation cache" id="badgeFormation">Mode formation</span>
+    <span class="pastille cache" id="pastilleEtoiles" aria-live="polite"></span>
+    <a class="lien-barre cache" id="lienVue" href="#vue">Vue d'ensemble</a>
+    <a class="lien-barre cache" id="lienCarnet" href="#carnet">Mon carnet</a>
+    <button class="bouton-son" id="boutonSon" type="button" aria-pressed="true" aria-label="Couper le son" title="Couper le son"></button>
+  </div>
+</header>
+
+<main id="ecran" tabindex="-1"></main>
+
+<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="panneauTitre">
+  <div class="panneau" id="panneau"></div>
+</div>
+<aside class="scores cache" id="scores" aria-label="Tableau des scores"></aside>
+<div class="toast" id="toast" role="status"></div>
+<div id="impression"></div>
+
+<noscript><p style="padding:20px;text-align:center">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4cffa31751fc4df5a259464c57eaa6ec"}'></script>
+</body>
+</html>

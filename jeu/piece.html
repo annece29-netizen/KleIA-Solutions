@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'">
+<title>La boîte à IA : une pièce du jeu | KléIA Solutions</title>
+<!-- Les pièces du jeu (piece.html?piece=rh, piece.html?fin). Seule l'accueil du jeu (index.html) est à indexer : cette page reste en noindex, même après la mise en ligne. -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="La boîte à IA : le jeu pour prendre les bons réflexes">
+<meta property="og:image" content="https://kleia-solutions.fr/jeu/medias/images/partage-boite-a-ia.jpg">
+<meta property="og:url" content="https://kleia-solutions.fr/jeu/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="essai.css?v=21">
+<script defer src="donnees/profils.js?v=14"></script>
+<script defer src="donnees/pieces.js?v=14"></script>
+<script defer src="donnees/missions.js?v=15"></script>
+<script defer src="son.js?v=14"></script>
+<script defer src="essai.js?v=28"></script>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="marque" href="index.html">La boîte <span>à IA</span></a>
+    <a class="lien-barre" href="index.html#vue" aria-label="Vue d'ensemble de la maison" title="Vue d'ensemble de la maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Vue d'ensemble</span></a>
+    <span class="horloge" id="horloge" title="L'ouverture est à 9 h 00" aria-live="off"></span>
+    <span class="compteur" id="points" aria-label="Points">0</span>
+    <span class="compteur cles" id="cles" title="Les clés du coffre-fort"></span>
+    <button class="bouton-son" id="boutonSon" type="button" aria-pressed="true" aria-label="Couper le son" title="Couper le son"></button>
+  </div>
+  <div class="progression" aria-hidden="true"><i id="barreProgression"></i></div>
+</header>
+
+<main class="jeu" id="jeu">
+  <section class="scene" id="scene" aria-label="La pièce d'accueil">
+    <img class="affiche" id="affiche" alt="" width="1000" height="1000">
+    <video id="boucle" muted loop playsinline aria-hidden="true" preload="auto"></video>
+    <div class="bulle" id="bulle" aria-live="polite"></div>
+    <div class="serie" id="serie" aria-live="polite"></div>
+  </section>
+  <section class="zone" id="zone" aria-live="polite"></section>
+</main>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+<noscript><p style="padding:20px;text-align:center">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4cffa31751fc4df5a259464c57eaa6ec"}'></script>
+</body>
+</html>
