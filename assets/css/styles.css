@@ -1048,6 +1048,32 @@ textarea { min-height: 140px; resize: vertical; }
 .pc-reglementation { background: linear-gradient(135deg, #241c2f, #3f3153); }
 .pc-methode { background: linear-gradient(135deg, #6b4d5e, #33283f); }
 
+/* Couvertures photo (14/12/2026) : la photo remplit la carte, un voile prune
+   garde l'unite de la page et la lisibilite du numero. Sans photo, le degrade
+   ci-dessus reste affiche. */
+.post-cover.has-photo { height: 170px; }
+.post-cover.has-photo::before { display: none; }
+.post-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-cover.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(43, 35, 52, 0.05) 30%, rgba(43, 35, 52, 0.78) 100%),
+    linear-gradient(135deg, rgba(77, 53, 80, 0.28), rgba(199, 154, 153, 0.12));
+}
+.post-cover.has-photo .pc-num { z-index: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+.post-featured .post-cover.has-photo { height: 100%; }
+@media (max-width: 760px) {
+  .post-featured .post-cover.has-photo { height: 180px; }
+}
+
 /* Article a la une */
 .post-featured {
   display: grid;
