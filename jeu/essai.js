@@ -211,12 +211,14 @@
 
   /* ---------- Bulle de dialogue dans le décor ---------- */
   let tBulle = null, tIntro = null;
+  const tempsLecture = t => 2500 + (t || '').length * 60;
   function dire(qui, texte, duree) {
     clearTimeout(tBulle);
     bulle.className = 'bulle' + (qui === 'lia' ? '' : ' perso');
     bulle.innerHTML = `<b>${qui === 'lia' ? 'Lia' : prenom()}</b>${remplir(texte)}`;
     requestAnimationFrame(() => bulle.classList.add('vue'));
-    if (duree) tBulle = setTimeout(() => bulle.classList.remove('vue'), duree);
+    /* Jamais moins que le temps de lire la phrase (2,5 s + 60 ms par lettre). */
+    if (duree) tBulle = setTimeout(() => bulle.classList.remove('vue'), Math.max(duree, tempsLecture(bulle.textContent)));
   }
 
   /* ---------- Effets ---------- */
@@ -391,8 +393,9 @@
     const lignes = (P.entree || []).filter(l => selon(l.texte) && !/points roses/.test(selon(l.texte) || ''));
     let i = 0;
     clearInterval(tIntro);
-    const montrer = () => { const l = lignes[i % lignes.length]; dire(l.qui, selon(l.texte)); i++; };
-    if (lignes.length) { montrer(); tIntro = setInterval(montrer, 4200); }
+    /* Chaque réplique reste le temps de la lire (selon sa longueur), puis la suivante arrive. */
+    const montrer = () => { const t = selon(lignes[i % lignes.length].texte); dire(lignes[i % lignes.length].qui, t); i++; tIntro = setTimeout(montrer, tempsLecture(t)); };
+    if (lignes.length) montrer();
   }
 
   function demarrer() {

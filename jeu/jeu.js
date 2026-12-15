@@ -216,7 +216,8 @@
     $('.txt', D.bulle).textContent = D.texte;
     D.bulle.classList.add('finie');
     clearTimeout(D.auto);
-    D.auto = setTimeout(suivant, 1500 + D.texte.length * 25);
+    /* Rythme de lecture confortable sur téléphone (retour des testeuses du 14/12) : 2,5 s + 60 ms par lettre. */
+    D.auto = setTimeout(suivant, 2500 + D.texte.length * 60);
   }
   function suivant() {
     if (!D) return;
