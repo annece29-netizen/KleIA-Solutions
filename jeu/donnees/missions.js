@@ -29,7 +29,7 @@ window.MISSIONS = {
         etoile: 0, court: "Le mot de l'IA", fin: 'À retenir.',
         perso: "Je demande à l'IA de finir mes phrases. Vous devinez ce qu'elle va écrire ?" },
       { type: 'etiqueter', source: 'anatomie', titre: 'Le prompt en vrac',
-        consigne: "Un prompt a été découpé en morceaux. Pour chaque morceau qui s'affiche dans le cadre gris, touchez l'ingrédient qui lui correspond.",
+        consigne: "Le prompt a été découpé en morceaux, et ils arrivent dans le désordre. Pour chaque morceau qui s'affiche dans le cadre gris, touchez l'ingrédient qui lui correspond : le prompt se remet en ordre tout seul, au fil de vos réponses.",
         construire: 'Le prompt de {perso}, remis en ordre :', couleurs: true, etoile: 1, court: 'Le prompt en vrac',
         fin: 'Mail envoyé à {heure}.',
         perso: 'Dernière chose : le mail de fermeture doit partir avant 9 h. Mon prompt est en morceaux, aidez-moi à le remettre en ordre.' }

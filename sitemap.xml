@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://kleia-solutions.fr/blog/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -85,6 +85,12 @@
   <url>
     <loc>https://kleia-solutions.fr/blog/prompt-chaque-service-pme.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kleia-solutions.fr/blog/risques-ia-generative-pme-usage-cache.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
