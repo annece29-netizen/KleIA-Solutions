@@ -1,0 +1,140 @@
+/* Haut de page "balancier" (mis en ligne le 23/12/2026).
+   Le fil du balancier sert de rideau entre deux textes superposés :
+   "Contactez KléIA." d'un côté, une question qui change de l'autre.
+   Tout le haut de page (balancier, phrase, bouton, photo) tient dans le
+   premier écran : la hauteur du balancier s'adapte à celle de la fenêtre. */
+.lp-hero.kb-hero {
+  padding: 0 0 40px;
+  /* Léger dégradé : un peu plus clair en haut, une lueur rose très discrète en bas à droite */
+  background:
+    radial-gradient(60% 55% at 85% 100%, rgba(199, 154, 153, 0.10), transparent 70%),
+    radial-gradient(120% 85% at 50% 0%, #3a2f46 0%, #272030 62%);
+}
+
+/* Le balancier prend tout l'écran sauf la place du texte resserré en dessous */
+.kb-stage { position: relative; height: clamp(340px, calc(100vh - 330px), 640px); overflow: hidden; }
+.kb-layer {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 20px 120px; box-sizing: border-box;
+}
+.kb-layer-b { clip-path: inset(0 0 0 100%); }
+.kb-big {
+  margin: 0;
+  max-width: min(70%, 900px);
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(34px, 5.6vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.kb-layer-a .kb-big { color: #f5f0ee; }
+.kb-layer-b .kb-big { color: var(--accent); }
+
+.kb-cord {
+  position: absolute; left: 0; top: 0;
+  width: 2px; height: 0;
+  background: rgba(245, 240, 238, 0.8);
+  transform-origin: 50% 0;
+}
+.kb-bob {
+  position: absolute; left: 0; top: 0;
+  width: 86px; height: 86px;
+  transform-origin: 50% 0;
+  z-index: 2;
+}
+.kb-ring {
+  position: absolute; top: -12px; left: 50%;
+  width: 9px; height: 9px; margin-left: -7px;
+  border: 3px solid #f5f0ee; border-radius: 50%;
+}
+.kb-tile {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 800; font-size: 19px; letter-spacing: -0.01em;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.4),
+              inset 0 2px 0 rgba(255, 255, 255, 0.35),
+              inset 0 -5px 0 rgba(39, 32, 48, 0.18);
+}
+
+/* Bouton Pause, discret dans le coin bas droit du balancier */
+.kb-stage-wrap { position: relative; }
+.kb-pause {
+  position: absolute; right: 16px; bottom: 16px; z-index: 3;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 240, 238, 0.28);
+  background: rgba(39, 32, 48, 0.55);
+  color: #f5f0ee;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 200ms ease-out;
+}
+.kb-pause:hover, .kb-pause:focus-visible { opacity: 1; }
+.kb-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.kb-pause svg { width: 18px; height: 18px; fill: currentColor; }
+.kb-pause .i-play, .kb-pause.is-paused .i-pause { display: none; }
+.kb-pause.is-paused .i-play { display: block; }
+/* Mouvement réduit : le balancier est déjà immobile, le bouton ne sert à rien */
+@media (prefers-reduced-motion: reduce) { .kb-pause { display: none; } }
+
+/* Texte sous le balancier, centré et resserré pour tenir dans le premier écran */
+.kb-intro { text-align: center; }
+.kb-intro h1 {
+  max-width: 980px;
+  margin: 0 auto 6px;
+  font-size: 24px; line-height: 30px;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.kb-intro .lp-sub { margin: 0 auto 16px; font-size: 16px; line-height: 24px; }
+.kb-intro .lp-cta-row { justify-content: center; gap: 12px; margin-bottom: 14px; }
+.kb-intro .lp-cta-row .btn-lg { padding: 0.7rem 1.5rem; font-size: 0.98rem; }
+.kb-intro .lp-cta-note { font-size: 13px; }
+.kb-intro .lp-proof-line { justify-content: center; text-align: left; max-width: 620px; margin-left: auto; margin-right: auto; font-size: 13px; line-height: 18px; }
+.kb-intro .lp-proof-line img { width: 38px; height: 38px; }
+
+/* PC : bande en deux colonnes sous le balancier.
+   A gauche le message (phrase + sous-titre), à droite l'action (bouton + photo). */
+@media (min-width: 961px) {
+  /* Zone un peu moins haute et question descendue vers le centre :
+     le pendentif s'arrête juste au-dessus de la bande de texte (pas de vide) */
+  .kb-stage { height: clamp(360px, calc(100vh - 300px), 620px); }
+  .kb-layer { padding: 90px 20px 110px; }
+  .kb-intro > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 64px; row-gap: 10px;
+    align-items: start;
+    max-width: 1120px; margin: 0 auto;
+    text-align: left;
+  }
+  .kb-intro h1 { grid-column: 1; grid-row: 1; margin: 0; max-width: none; font-size: 27px; line-height: 34px; }
+  .kb-intro .lp-sub { grid-column: 1; grid-row: 2; margin: 0; max-width: none; }
+  .kb-intro .lp-cta-row { grid-column: 2; grid-row: 1; justify-content: flex-start; margin: 0; gap: 8px 14px; }
+  .kb-intro .lp-cta-note { flex-basis: 100%; }
+  .kb-intro .lp-proof-line { grid-column: 2; grid-row: 2; justify-content: flex-start; margin: 4px 0 0; max-width: none; font-size: 14px; line-height: 20px; }
+  .kb-intro .lp-proof-line img { width: 44px; height: 44px; }
+}
+
+@media (max-width: 720px) {
+  .lp-hero.kb-hero { padding-bottom: 24px; }
+  .kb-stage { height: clamp(300px, calc(100vh - 325px), 440px); height: clamp(300px, calc(100svh - 325px), 440px); }
+  .kb-layer { padding: 12px 12px 96px; }
+  .kb-big { max-width: 64%; font-size: 30px; }
+  .kb-bob { width: 54px; height: 54px; }
+  .kb-ring { top: -10px; width: 8px; height: 8px; margin-left: -6px; border-width: 2px; }
+  .kb-tile { border-radius: 14px; font-size: 12px; }
+  .kb-intro h1 { font-size: 19px; line-height: 25px; margin-bottom: 6px; }
+  .kb-intro .lp-sub { font-size: 14px; line-height: 20px; margin-bottom: 12px; }
+  .kb-intro .lp-cta-row { gap: 6px; margin-bottom: 10px; }
+  .kb-intro .lp-cta-row .btn-lg { padding: 0.65rem 1.1rem; font-size: 0.92rem; }
+  .kb-intro .lp-cta-note { font-size: 12px; width: 100%; }
+  .kb-intro .lp-proof-line { font-size: 12px; line-height: 16px; }
+  .kb-intro .lp-proof-line img { width: 34px; height: 34px; }
+}

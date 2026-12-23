@@ -98,6 +98,7 @@
 </script>
 <link rel="stylesheet" href="assets/css/cookie-consent.css">
 <link rel="stylesheet" href="assets/css/accueil-test.css?v=5">
+<link rel="stylesheet" href="assets/css/balancier.css?v=1">
 </head>
 <body class="lp">
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -125,32 +126,31 @@
 <main id="main">
 
   <!-- 1. HAUT DE PAGE : promesse, une seule action, une preuve, un visuel -->
-  <section class="lp-hero">
-    <!-- Illustration "le levier" (27/10) : image fixe de secours + boucle video
-         (HeyGen image vers video, lue en aller-retour, 16 s, sans son) -->
-    <div class="lp-hero-bg" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 960px)" srcset="assets/img/hero-levier-mobile.webp" type="image/webp">
-        <source srcset="assets/img/hero-levier.webp" type="image/webp">
-        <img src="assets/img/hero-levier.jpg" alt="" width="1672" height="941" fetchpriority="high">
-      </picture>
-      <!-- Rien n'est telecharge tant que accueil-test.js ne lance pas la video
-           (ordinateur seulement, apres le chargement complet de la page) -->
-      <video class="lp-hero-video" muted loop playsinline preload="none" width="1344" height="768">
-        <source src="assets/img/hero-levier.webm" type="video/webm">
-        <source src="assets/img/hero-levier.mp4" type="video/mp4">
-      </video>
+  <section class="lp-hero kb-hero">
+    <!-- Balancier (23/12/2026) : remplace l'illustration du levier, le titre qui défile et le paragraphe.
+         Style : assets/css/balancier.css, script : assets/js/balancier.js (questions dans data-questions). -->
+    <div class="kb-stage-wrap">
+    <div class="kb-stage" id="kb-stage" aria-hidden="true" data-questions="Par où commencer avec l'IA&nbsp;?|Vos outils ne se parlent pas&nbsp;?|Vos équipes perdues face à ChatGPT&nbsp;?|Vos dossiers éparpillés partout&nbsp;?|L'AI Act vous inquiète&nbsp;?|Gagner du temps sans perdre la main&nbsp;?">
+      <div class="kb-layer kb-layer-a"><p class="kb-big">Contactez KléIA.</p></div>
+      <div class="kb-layer kb-layer-b"><p class="kb-big">Par où commencer avec l'IA&nbsp;?</p></div>
+      <div class="kb-cord"></div>
+      <div class="kb-bob"><span class="kb-ring"></span><span class="kb-tile">KléIA</span></div>
     </div>
-    <div class="container lp-hero-grid">
+    <!-- Bouton Pause (accessibilité : toute animation de plus de 5 s doit pouvoir être arrêtée) -->
+    <button class="kb-pause" id="kb-pause" type="button" aria-label="Mettre l'animation en pause">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"></rect><rect x="13.5" y="5" width="3.5" height="14" rx="1"></rect></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+    </button>
+    </div>
+    <div class="container kb-intro">
       <div>
-        <p class="lp-eyebrow hx" style="--i:1">Formation et conseil en IA générative · Centre-Bretagne</p>
-        <h1 class="hx" style="--i:2">Faites de l'IA un levier pour <span class="rotating-word" data-words="votre entreprise|votre marketing|vos commerciaux|vos équipes|votre administratif|votre quotidien|votre business|votre productivité|votre réussite">votre entreprise</span></h1>
-        <p class="lp-sub hx" style="--i:3">Une tâche que vous faites encore à la main, des outils qui ne se parlent pas, une équipe qui utilise l'IA chacun à sa façon ? On part de votre problème, pas de l'outil, pour le régler avec une solution sur mesure. Sans jargon, sans prérequis technique.</p>
-        <div class="lp-cta-row hx" style="--i:4">
+        <h1>Je transforme les problèmes du quotidien des TPE/PME en solutions IA sur mesure.</h1>
+        <p class="lp-sub">Formation de vos équipes, audit et automatisation, en Centre-Bretagne.</p>
+        <div class="lp-cta-row">
           <a href="contact.html" class="btn btn-lg">Réserver mon appel découverte gratuit</a>
           <span class="lp-cta-note">En visio, gratuit et sans engagement</span>
         </div>
-        <p class="lp-proof-line hx" style="--i:5">
+        <p class="lp-proof-line">
           <img src="assets/img/anne-cecile-vignette.jpg" alt="Anne-Cécile Le Dain, fondatrice de KléIA Solutions" width="48" height="48">
           <span><strong>Anne-Cécile Le Dain</strong> : 15 ans à diriger deux entreprises, puis 3 ans à piloter des projets IA en PME.</span>
         </p>
@@ -473,6 +473,7 @@
 
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/accueil-test.js?v=3" defer></script>
+<script src="assets/js/balancier.js?v=1" defer></script>
 <script src="assets/js/cookie-consent.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4cffa31751fc4df5a259464c57eaa6ec"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
