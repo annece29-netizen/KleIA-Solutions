@@ -120,7 +120,8 @@
               <input type="checkbox" id="rgpd" name="rgpd" required>
               <label for="rgpd">J'accepte que mes données soient utilisées pour être recontacté(e) dans le cadre de ma demande. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</label>
             </div>
-            <button type="submit" class="btn btn-lg">Envoyer le message</button>
+            <p id="contact-erreur" role="alert" style="display:none;"><strong>Votre message n'est pas parti.</strong> Réessayez dans quelques minutes, ou écrivez-moi directement à <a href="mailto:contact@kleia-solutions.fr">contact@kleia-solutions.fr</a>.</p>
+            <button type="submit" id="contact-envoyer" class="btn btn-lg">Envoyer le message</button>
           </form>
         </div>
 
@@ -218,19 +219,35 @@
         message: document.getElementById('message').value
       };
 
+      var bouton = document.getElementById('contact-envoyer');
+      var erreur = document.getElementById('contact-erreur');
+      erreur.style.display = 'none';
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours...';
+
+      // Chaque envoi répond true (reçu) ou false (refusé ou réseau coupé)
+      var recu = function (reponse) { return reponse.ok; };
+      var echec = function () { return false; };
+
       var versN8n = fetch('https://annececile29.app.n8n.cloud/webhook/contact-kleia', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
-      }).catch(function () {});
+      }).then(recu, echec);
 
       var versFormspree = fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: new FormData(form)
-      }).catch(function () {});
+      }).then(recu, echec);
 
-      Promise.allSettled([versN8n, versFormspree]).then(afficherSucces);
+      // "Merci" seulement si le message est arrivé par au moins un des deux chemins
+      Promise.all([versN8n, versFormspree]).then(function (resultats) {
+        if (resultats[0] || resultats[1]) { afficherSucces(); return; }
+        erreur.style.display = 'block';
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer le message';
+      });
     });
   }
 </script>
